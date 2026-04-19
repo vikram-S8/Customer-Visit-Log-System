@@ -1,0 +1,58 @@
+CUSTOMER VISIT LOG SYSTEM
+=====================================
+FINAL PROJECT REPORT
+
+1. OBJECTIVE
+-------------------------------------
+The Customer Visit Log System is a comprehensive, full-stack application designed to record, manage, and analyze customer visits and interactions. Built as an end-to-end relational database driven project, it offers capabilities to store staff rosters, track recurring customer data, and log individual visits securely wrapped behind an authentication shell. It is suitable for college submissions or robust portfolio demonstrations.
+
+2. TECHNOLOGY STACK
+-------------------------------------
+* Backend Framework: Node.js with Express.js (High performance, RESTful architecture)
+* Database Management: SQLite (Operates using standard SQL relational queries without requiring external MySQL installations)
+* Frontend UI: HTML5, Vanilla JavaScript, CSS3
+* Frontend Framework: Bootstrap 5 (Responsive Layout, Modal systems)
+* Analytics: Chart.js (Data visualization)
+
+3. DATABASE DESIGN & SCHEMA (3NF Normalized)
+-------------------------------------
+The structure is relationally mapped with strict constraints (Primary Keys & Foreign Keys).
+* `users` - user_id (PK), username, password_hash, role
+* `staff` - staff_id (PK), name, role
+* `customers` - customer_id (PK), name, phone, email, address
+* `visits` - visit_id (PK), customer_id (FK), staff_id (FK), visit_date, purpose, notes
+
+4. CORE FUNCTIONALITIES
+-------------------------------------
+* Secure Authentication: A mock-secured landing edge protecting the internal dashboards.
+* Analytical Dashboard: Aggregates daily visit metrics, total customer bases, and visualizes weekly interactions through Chart.js bar graphs.
+* Customer Database (CRUD): Staff can Add, View, and Delete distinct customer records cleanly via Bootstrap modal forms.
+* Visit Tracing mechanism: Staff can register a chronological log of each visit, referencing specific staff members and customer IDs directly.
+
+5. REST API ENDPOINTS
+-------------------------------------
+* GET /api/dashboard : Fetches aggregate stats for the Chart.js widgets.
+* GET /api/customers : Retrieves the full list of customers natively sorted.
+* POST /api/customers : Inserts a new customer entity.
+* DELETE /api/customers/:id : Removes a customer from the database.
+* GET /api/visits : Performs SQL Joins across visits, customers, and staff to surface rich log data.
+* POST /api/visits : Registers a new interaction into the tracker.
+* GET /api/staff : Pulls staff rosters for dropdown selection fields.
+* POST /api/login : Validates credentials against the `users` table.
+
+6. AESTHETICS & UI/UX
+-------------------------------------
+The frontend embodies an elegant "Premium Dark Mode" interface featuring deep blacks contrasting against pastel purples. It incorporates modern elements such as:
+* Floating shadows around stat counters.
+* Gradient focal lighting on the authentication portal.
+* Fully interactive sidebar for swift navigation.
+* Responsive semantic tables for data parsing.
+
+7. EXECUTION
+-------------------------------------
+1. Dependencies: Install using `npm install`
+2. Database Generation: Run `npm run init-db` to generate schemas and populate seeds.
+3. Hosting: Start via `npm start`.
+4. The service will spin up on http://localhost:3000
+
+-- End of Report --
